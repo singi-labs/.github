@@ -25,7 +25,7 @@ on:
 
 env:
   GENERAL_MODEL: moonshotai/kimi-k2.7-code
-  ADVERSARIAL_MODEL: z-ai/glm-5.2
+  ADVERSARIAL_MODEL: z-ai/glm-5.3
 
 jobs:
   # Label events only. A label that is not a review request must not spend a
