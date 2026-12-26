@@ -65,7 +65,7 @@ it off/on to trigger again), or `deep-review` for a dual pass.
 - **General** (`prompts/general.md`) — correctness, standards, tests,
   maintainability. Default model: `moonshotai/kimi-k2.7-code` (code-specialized).
 - **Adversarial** (`prompts/adversarial.md`) — security, edge cases, races,
-  failure modes. Tries to _break_ the PR. Default model: `z-ai/glm-5.2`.
+  failure modes. Tries to _break_ the PR. Default model: `z-ai/glm-5.3`.
 
 Both are cheap, coding-specialized models. Swap via the `GENERAL_MODEL` /
 `ADVERSARIAL_MODEL` env in the workflow.
@@ -78,16 +78,17 @@ uses Node's built-in `fetch`).
 
 ## Config (env consumed by `review.mjs`)
 
-| Var                    | Default                     | Purpose                                         |
-| ---------------------- | --------------------------- | ----------------------------------------------- |
-| `OPENROUTER_API_KEY`   | —                           | required                                        |
-| `AI_REVIEW_MODE`       | `single`                    | `single` or `dual`                              |
-| `GENERAL_MODEL`        | `moonshotai/kimi-k2.7-code` | first-pass model                                |
-| `ADVERSARIAL_MODEL`    | `z-ai/glm-5.2`              | second-pass model (dual only)                   |
-| `DIFF_FILE`            | —                           | path to the unified diff                        |
-| `STANDARDS_FILE`       | —                           | path to standards excerpt (we pass `CLAUDE.md`) |
-| `PR_TITLE` / `PR_BODY` | —                           | PR context                                      |
-| `MAX_DIFF_CHARS`       | `120000`                    | diff truncation cap (cost control)              |
+| Var                    | Default                           | Purpose                                         |
+| ---------------------- | --------------------------------- | ----------------------------------------------- |
+| `OPENROUTER_API_KEY`   | —                                 | required                                        |
+| `AI_REVIEW_MODE`       | `single`                          | `single` or `dual`                              |
+| `GENERAL_MODEL`        | `moonshotai/kimi-k2.7-code`       | first-pass model                                |
+| `ADVERSARIAL_MODEL`    | `z-ai/glm-5.3`                    | second-pass model (dual only)                   |
+| `DIFF_FILE`            | —                                 | path to the unified diff                        |
+| `STANDARDS_FILE`       | —                                 | path to standards excerpt (we pass `CLAUDE.md`) |
+| `PR_TITLE` / `PR_BODY` | —                                 | PR context                                      |
+| `MAX_DIFF_CHARS`       | `120000`                          | diff truncation cap (cost control)              |
+| `OPENROUTER_BASE_URL`  | `https://eu.openrouter.ai/api/v1` | OpenRouter API base (EU data region)            |
 
 ## Cost control
 

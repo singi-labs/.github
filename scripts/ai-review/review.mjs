@@ -13,8 +13,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const API = "https://openrouter.ai/api/v1/chat/completions";
 const env = process.env;
+// EU base URL: OpenRouter only routes to endpoints in the EU data region.
+const API = `${env.OPENROUTER_BASE_URL || "https://eu.openrouter.ai/api/v1"}/chat/completions`;
 
 const KEY = env.OPENROUTER_API_KEY;
 if (!KEY) {
@@ -24,7 +25,7 @@ if (!KEY) {
 
 const MODE = (env.AI_REVIEW_MODE || "single").toLowerCase();
 const GENERAL_MODEL = env.GENERAL_MODEL || "moonshotai/kimi-k2.7-code";
-const ADVERSARIAL_MODEL = env.ADVERSARIAL_MODEL || "z-ai/glm-5.2";
+const ADVERSARIAL_MODEL = env.ADVERSARIAL_MODEL || "z-ai/glm-5.3";
 const MAX_DIFF = parseInt(env.MAX_DIFF_CHARS || "120000", 10);
 
 const rawDiff =
@@ -110,6 +111,7 @@ async function runReviewer(name, model, systemPrompt) {
       model,
       temperature: 0.1,
       max_tokens: 4000,
+      provider: { data_collection: "deny" },
       messages: [
         { role: "system", content: system },
         { role: "user", content: user },
